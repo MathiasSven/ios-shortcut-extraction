@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+
+
+shortcut-sign extract -i ./ShowAlert.shortcut -o ShowAlert.bplist

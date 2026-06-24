@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+
+link="$(<./ShowAlert.link)"
+
+id="${link##*/}"
+api="https://www.icloud.com/shortcuts/api/records/$id"
+
+curl -fsS "$api" \
+  | jq -r '.fields.shortcut.value.downloadURL' \
+  | xargs curl -fsS -o ./ShowAlert.bplist
